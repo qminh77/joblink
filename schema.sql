@@ -4840,7 +4840,7 @@ GRANT EXECUTE ON FUNCTION public.get_user_posts(BIGINT, TIMESTAMPTZ, INT) TO ano
 
 CREATE OR REPLACE FUNCTION public.get_messaging_overview(p_limit INT DEFAULT 50)
 RETURNS JSONB LANGUAGE plpgsql SECURITY DEFINER STABLE SET search_path = public AS $$
-DECLARE v_me BIGINT; v_items JSONB;
+DECLARE v_me BIGINT; v_items JSONB; v_unread_total INT;
 BEGIN
     SELECT u.id INTO v_me FROM public.users u
      WHERE u.auth_id = auth.uid() AND u.deleted_at IS NULL LIMIT 1;
